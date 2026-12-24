@@ -1,8 +1,14 @@
+
 // =====================================
 // 1. TYPING ANIMATION
 // =====================================
 
-if (typeof Typed !== "undefined") {
+const typingElement = document.querySelector(".multiple-text");
+
+if (
+    typingElement &&
+    typeof Typed !== "undefined"
+) {
 
     new Typed(".multiple-text", {
         strings: [
@@ -11,6 +17,7 @@ if (typeof Typed !== "undefined") {
             "JavaScript Developer",
             "Graphic Designer"
         ],
+
         typeSpeed: 75,
         backSpeed: 45,
         backDelay: 1200,
@@ -26,25 +33,34 @@ if (typeof Typed !== "undefined") {
 // =====================================
 
 const menuToggle = document.getElementById("menu-toggle");
+
 const navLinksMenu = document.getElementById("nav-links");
 
+
 if (menuToggle && navLinksMenu) {
+
+    // Open and close mobile menu
 
     menuToggle.addEventListener("click", () => {
 
         const isOpen = navLinksMenu.classList.toggle("active");
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
 
         menuToggle.setAttribute(
             "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
+            isOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
         );
 
     });
 
 
-    // Close menu when a navigation link is clicked
+    // Close menu after clicking a navigation link
 
     navLinksMenu.querySelectorAll("a").forEach(link => {
 
@@ -52,7 +68,10 @@ if (menuToggle && navLinksMenu) {
 
             navLinksMenu.classList.remove("active");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
 
             menuToggle.setAttribute(
                 "aria-label",
@@ -64,7 +83,7 @@ if (menuToggle && navLinksMenu) {
     });
 
 
-    // Close menu when clicking outside it
+    // Close menu when clicking outside
 
     document.addEventListener("click", event => {
 
@@ -75,7 +94,10 @@ if (menuToggle && navLinksMenu) {
 
             navLinksMenu.classList.remove("active");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
 
             menuToggle.setAttribute(
                 "aria-label",
@@ -87,7 +109,7 @@ if (menuToggle && navLinksMenu) {
     });
 
 
-    // Close mobile menu if screen becomes desktop size
+    // Close menu when switching to desktop screen
 
     window.addEventListener("resize", () => {
 
@@ -95,7 +117,10 @@ if (menuToggle && navLinksMenu) {
 
             navLinksMenu.classList.remove("active");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
 
         }
 
@@ -112,13 +137,24 @@ const scrollBtn = document.getElementById("scrollTopBtn");
 
 if (scrollBtn) {
 
+    // Set initial visibility
+
+    scrollBtn.style.display = "none";
+
+
+    // Show button after scrolling
+
     window.addEventListener("scroll", () => {
 
         scrollBtn.style.display =
-            window.scrollY > 300 ? "block" : "none";
+            window.scrollY > 300
+                ? "block"
+                : "none";
 
     }, { passive: true });
 
+
+    // Scroll to top when clicked
 
     scrollBtn.addEventListener("click", () => {
 
@@ -137,7 +173,9 @@ if (scrollBtn) {
 // =====================================
 
 const sections = document.querySelectorAll("main section[id]");
+
 const navLinks = document.querySelectorAll("#nav-links a");
+
 
 function updateActiveLink() {
 
@@ -145,13 +183,17 @@ function updateActiveLink() {
 
     sections.forEach(section => {
 
-        const sectionTop = section.getBoundingClientRect().top;
+        const sectionTop =
+            section.getBoundingClientRect().top;
 
         if (sectionTop <= 150) {
+
             currentSection = section.id;
+
         }
 
     });
+
 
     navLinks.forEach(link => {
 
@@ -164,23 +206,33 @@ function updateActiveLink() {
 
 }
 
-window.addEventListener("scroll", updateActiveLink, {
-    passive: true
-});
 
-updateActiveLink();
+window.addEventListener(
+    "scroll",
+    updateActiveLink,
+    { passive: true }
+);
+
+
+window.addEventListener(
+    "load",
+    updateActiveLink
+);
 
 
 // =====================================
 // 5. CONTACT FORM
 // =====================================
 
-// Replace this with your real email address.
+// Replace this placeholder with your real email address.
 
 const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
 
+
 const contactForm = document.getElementById("contact-form");
+
 const formStatus = document.getElementById("form-status");
+
 
 if (contactForm) {
 
@@ -188,35 +240,70 @@ if (contactForm) {
 
         event.preventDefault();
 
-        if (CONTACT_EMAIL === "YOUR_EMAIL@example.com") {
 
-            formStatus.textContent =
-                "Please configure your email address in script.js before using this form.";
+        // Check whether email has been configured
+
+        if (
+            CONTACT_EMAIL === "YOUR_EMAIL@example.com"
+        ) {
+
+            if (formStatus) {
+
+                formStatus.textContent =
+                    "Please configure your email address before using this form.";
+
+            }
 
             return;
 
         }
 
+
+        // Collect form information
+
         const formData = new FormData(contactForm);
 
         const name = formData.get("name");
+
         const senderEmail = formData.get("email");
+
         const subject = formData.get("subject");
+
         const message = formData.get("message");
 
-        const emailSubject = encodeURIComponent(subject);
+
+        // Prepare email subject
+
+        const emailSubject =
+            encodeURIComponent(subject);
+
+
+        // Prepare email message
 
         const emailBody = encodeURIComponent(
+
             `Name: ${name}\n` +
             `Sender Email: ${senderEmail}\n\n` +
             `Message:\n${message}`
+
         );
+
+
+        // Create email link
 
         const mailtoLink =
             `mailto:${CONTACT_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
 
-        formStatus.textContent =
-            "Your email application will open with your message.";
+
+        if (formStatus) {
+
+            formStatus.textContent =
+                "Your email application will open with your message.";
+
+        }
+
+
+        // Open the user's email application
 
         window.location.href = mailtoLink;
 
@@ -231,98 +318,36 @@ if (contactForm) {
 
 const yearElement = document.getElementById("current-year");
 
+
 if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+
+    yearElement.textContent =
+        new Date().getFullYear();
+
 }
 
 
 // =====================================
-// 7. GSAP SCROLL ANIMATIONS
+// 7. CONTENT VISIBILITY
 // =====================================
 
-const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
+// The page content is displayed normally.
+// No GSAP animation is used to hide sections.
+//
+// This ensures that Skills, Services, Projects
+// and Contact remain visible even if an external
+// animation library fails to load.
 
-if (
-    !reduceMotion &&
-    typeof gsap !== "undefined" &&
-    typeof ScrollTrigger !== "undefined"
-) {
+document.addEventListener("DOMContentLoaded", () => {
 
-    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll(
+        ".skill-card, .service-box, .project-card, .contact form"
+    ).forEach(element => {
 
+        element.style.visibility = "visible";
 
-    // About
+        element.style.opacity = "1";
 
-    gsap.from(".about .section-content", {
-        scrollTrigger: {
-            trigger: ".about",
-            start: "top 85%",
-            once: true
-        },
-        y: 50,
-        autoAlpha: 0,
-        duration: 0.8
     });
 
-
-    // Skills
-
-    gsap.from(".skill-card", {
-        scrollTrigger: {
-            trigger: ".skills",
-            start: "top 85%",
-            once: true
-        },
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.12
-    });
-
-
-    // Services
-
-    gsap.from(".service-box", {
-        scrollTrigger: {
-            trigger: ".services",
-            start: "top 85%",
-            once: true
-        },
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.15
-    });
-
-
-    // Projects
-
-    gsap.from(".project-card", {
-        scrollTrigger: {
-            trigger: ".projects",
-            start: "top 85%",
-            once: true
-        },
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.15
-    });
-
-
-    // Contact
-
-    gsap.from(".contact form", {
-        scrollTrigger: {
-            trigger: ".contact",
-            start: "top 85%",
-            once: true
-        },
-        y: 40,
-        autoAlpha: 0,
-        duration: 0.8
-    });
-
-}
+});
